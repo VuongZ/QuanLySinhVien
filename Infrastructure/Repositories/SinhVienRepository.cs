@@ -33,13 +33,8 @@ namespace finalproject.Infrastructure.Repositories
 
         public async Task UpdateSinhVienAsync(SinhVien sinhVien)
         {
-            var existingSinhVien = await _context.SinhViens.FindAsync(sinhVien.Id);
-            if (existingSinhVien != null)
-            {
-                existingSinhVien.Mssv = sinhVien.Mssv;
-                existingSinhVien.Tensv = sinhVien.Tensv;
+           _context.SinhViens.Update(sinhVien);
                 await _context.SaveChangesAsync();
-            }
         }
 
         public async Task DeleteSinhVienAsync(int id)

@@ -59,7 +59,7 @@ namespace finalproject.Presentation.Service
             };
             await _mediator.Send(command);
             return new UpdateSinhVienResponse { Success = true };
-        }
+        } 
         public override async Task<DeleteSinhVienResponse> DeleteSinhVien(DeleteSinhVienRequest request, ServerCallContext context)
         {
             var command = new Application.Product.Command.DeleteSinhVienCommand
